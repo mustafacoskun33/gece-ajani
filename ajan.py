@@ -15,7 +15,7 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/124.0.0.0 Safari/537.36"
 )
-REQUEST_TIMEOUT = 30
+REQUEST_TIMEOUT = 120
 MAX_ITEMS_TOTAL = 60
 MAX_DESC_LEN = 200
 TURKEY_TZ = datetime.timezone(datetime.timedelta(hours=3))
@@ -448,7 +448,7 @@ def create_github_issue(repo, token, title, body):
         "Accept": "application/vnd.github+json",
         "Content-Type": "application/json",
     }
-    payload = json.dumps({"title": title, "body": body}).encode("utf-8")
+    payload = json.dumps({"title": title, "body": body, "assignees": [os.environ.get("GITHUB_REPOSITORY_OWNER", "")]}).encode("utf-8")
     http_request(url, method="POST", headers=headers, data=payload)
 
 
