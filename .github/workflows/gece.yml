@@ -24,6 +24,6 @@ jobs:
       - name: Ajanı çalıştır
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-4-hydrogen
+          GEMINI_MODEL: gemini-3.8-flash
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python ajan.py
